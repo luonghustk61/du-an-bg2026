@@ -4,12 +4,14 @@ services:
     runtime: node
     rootDir: backend
     plan: free
-    buildCommand: npm ci
+    buildCommand: npm ci --omit=dev
     startCommand: npm start
     healthCheckPath: /api/health
     envVars:
       - key: NODE_ENV
         value: production
+      - key: NODE_VERSION
+        value: 20.19.0
       - key: MONGO_URI
         sync: false
       - key: JWT_SECRET
@@ -42,3 +44,5 @@ services:
     envVars:
       - key: VITE_API_URL
         value: https://manager-hr-api.onrender.com/api
+      - key: NODE_VERSION
+        value: 20.19.0
