@@ -33,7 +33,6 @@ services:
     name: manager-hr-web
     runtime: static
     rootDir: frontend
-    plan: free
     buildCommand: npm ci && npm run build
     staticPublishPath: dist
     routes:
