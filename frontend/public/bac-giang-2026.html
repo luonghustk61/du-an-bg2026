@@ -1,0 +1,1027 @@
+<!doctype html>
+<html lang="vi">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Dự án Content Bắc Giang 2026</title>
+    <style>
+      :root {
+        --bg: #f6f4ee;
+        --surface: #ffffff;
+        --ink: #1d2723;
+        --muted: #68756f;
+        --line: #d9ddd4;
+        --green: #276749;
+        --leaf: #4d7c4f;
+        --gold: #b78325;
+        --red: #a34a3b;
+        --blue: #2d5f7f;
+        --shadow: 0 14px 35px rgba(33, 43, 37, 0.09);
+      }
+
+      * {
+        box-sizing: border-box;
+      }
+
+      html {
+        scroll-behavior: smooth;
+      }
+
+      body {
+        margin: 0;
+        min-width: 320px;
+        background:
+          linear-gradient(180deg, rgba(255, 255, 255, 0.72), rgba(246, 244, 238, 0.9)),
+          var(--bg);
+        color: var(--ink);
+        font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      }
+
+      button,
+      input {
+        font: inherit;
+      }
+
+      .shell {
+        width: min(1180px, calc(100% - 32px));
+        margin: 0 auto;
+      }
+
+      .topbar {
+        position: sticky;
+        top: 0;
+        z-index: 20;
+        border-bottom: 1px solid rgba(39, 103, 73, 0.16);
+        background: rgba(246, 244, 238, 0.92);
+        backdrop-filter: blur(14px);
+      }
+
+      .topbar-inner {
+        min-height: 68px;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 20px;
+      }
+
+      .brand {
+        display: flex;
+        flex-direction: column;
+        gap: 3px;
+        min-width: 220px;
+      }
+
+      .brand strong {
+        font-size: 15px;
+        letter-spacing: 0;
+      }
+
+      .brand span {
+        color: var(--muted);
+        font-size: 13px;
+      }
+
+      .nav {
+        display: flex;
+        gap: 6px;
+        overflow-x: auto;
+        padding: 10px 0;
+      }
+
+      .nav a {
+        flex: 0 0 auto;
+        color: var(--muted);
+        text-decoration: none;
+        padding: 9px 12px;
+        border-radius: 7px;
+        font-size: 14px;
+        border: 1px solid transparent;
+      }
+
+      .nav a:hover {
+        background: #fff;
+        border-color: var(--line);
+        color: var(--ink);
+      }
+
+      .hero {
+        padding: 34px 0 20px;
+      }
+
+      .hero-grid {
+        display: grid;
+        grid-template-columns: minmax(0, 1.35fr) minmax(280px, 0.65fr);
+        gap: 22px;
+        align-items: stretch;
+      }
+
+      .hero-main {
+        min-height: 280px;
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+        gap: 30px;
+        padding: 30px;
+        border: 1px solid rgba(39, 103, 73, 0.18);
+        background:
+          linear-gradient(135deg, rgba(39, 103, 73, 0.12), transparent 40%),
+          linear-gradient(180deg, #ffffff, #fbfaf5);
+        box-shadow: var(--shadow);
+        border-radius: 8px;
+      }
+
+      .eyebrow {
+        display: inline-flex;
+        width: fit-content;
+        align-items: center;
+        gap: 8px;
+        color: var(--green);
+        font-weight: 700;
+        font-size: 13px;
+      }
+
+      h1 {
+        margin: 10px 0 12px;
+        max-width: 820px;
+        font-size: clamp(32px, 5vw, 58px);
+        line-height: 1.03;
+        letter-spacing: 0;
+      }
+
+      .lead {
+        margin: 0;
+        max-width: 820px;
+        color: #405047;
+        font-size: 18px;
+        line-height: 1.55;
+      }
+
+      .hero-actions {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 10px;
+      }
+
+      .btn {
+        min-height: 40px;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 8px;
+        border: 1px solid transparent;
+        border-radius: 7px;
+        padding: 10px 14px;
+        color: #fff;
+        background: var(--green);
+        text-decoration: none;
+        cursor: pointer;
+        font-weight: 700;
+      }
+
+      .btn.secondary {
+        color: var(--ink);
+        background: #fff;
+        border-color: var(--line);
+      }
+
+      .visual-map {
+        min-height: 280px;
+        padding: 20px;
+        background: #173428;
+        color: #fff;
+        border-radius: 8px;
+        box-shadow: var(--shadow);
+        display: grid;
+        grid-template-rows: auto 1fr auto;
+        gap: 18px;
+      }
+
+      .map-title {
+        display: flex;
+        justify-content: space-between;
+        gap: 12px;
+        color: rgba(255, 255, 255, 0.82);
+        font-size: 13px;
+      }
+
+      .map-node {
+        border: 1px solid rgba(255, 255, 255, 0.18);
+        background: rgba(255, 255, 255, 0.08);
+        border-radius: 8px;
+        padding: 14px;
+      }
+
+      .map-node strong {
+        display: block;
+        margin-bottom: 6px;
+        font-size: 17px;
+      }
+
+      .map-node span {
+        color: rgba(255, 255, 255, 0.72);
+        font-size: 13px;
+        line-height: 1.45;
+      }
+
+      .map-flow {
+        display: grid;
+        grid-template-columns: 1fr;
+        gap: 10px;
+      }
+
+      .stats {
+        display: grid;
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+        gap: 12px;
+        padding: 6px 0 28px;
+      }
+
+      .stat,
+      .card,
+      .panel {
+        background: var(--surface);
+        border: 1px solid var(--line);
+        border-radius: 8px;
+        box-shadow: 0 8px 22px rgba(31, 41, 35, 0.05);
+      }
+
+      .stat {
+        min-height: 108px;
+        padding: 18px;
+      }
+
+      .stat span {
+        color: var(--muted);
+        font-size: 13px;
+      }
+
+      .stat strong {
+        display: block;
+        margin-top: 10px;
+        color: var(--ink);
+        font-size: 22px;
+        line-height: 1.15;
+      }
+
+      section {
+        padding: 18px 0;
+      }
+
+      .section-head {
+        display: flex;
+        align-items: end;
+        justify-content: space-between;
+        gap: 16px;
+        margin-bottom: 14px;
+      }
+
+      h2 {
+        margin: 0;
+        font-size: 25px;
+        letter-spacing: 0;
+      }
+
+      .section-head p {
+        max-width: 620px;
+        margin: 0;
+        color: var(--muted);
+        line-height: 1.5;
+      }
+
+      .grid-2 {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 14px;
+      }
+
+      .grid-3 {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 14px;
+      }
+
+      .card {
+        padding: 18px;
+      }
+
+      .card h3 {
+        margin: 0 0 10px;
+        font-size: 18px;
+      }
+
+      .card p {
+        margin: 0;
+        color: var(--muted);
+        line-height: 1.5;
+      }
+
+      .tag-row {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px;
+        margin-top: 14px;
+      }
+
+      .tag {
+        border: 1px solid var(--line);
+        background: #faf9f4;
+        color: #46534d;
+        border-radius: 999px;
+        padding: 6px 9px;
+        font-size: 12px;
+        font-weight: 700;
+      }
+
+      .role {
+        display: grid;
+        grid-template-columns: auto 1fr;
+        gap: 14px;
+        align-items: start;
+      }
+
+      .avatar {
+        width: 42px;
+        height: 42px;
+        display: grid;
+        place-items: center;
+        border-radius: 8px;
+        background: #e7efe5;
+        color: var(--green);
+        font-weight: 800;
+      }
+
+      .money-board {
+        display: grid;
+        grid-template-columns: 0.9fr 1.1fr;
+        gap: 14px;
+      }
+
+      .panel {
+        padding: 18px;
+      }
+
+      .calc-grid {
+        display: grid;
+        gap: 12px;
+      }
+
+      label {
+        display: grid;
+        gap: 6px;
+        color: var(--muted);
+        font-size: 13px;
+        font-weight: 700;
+      }
+
+      input {
+        min-height: 42px;
+        width: 100%;
+        border: 1px solid var(--line);
+        border-radius: 7px;
+        background: #fff;
+        color: var(--ink);
+        padding: 10px 12px;
+      }
+
+      input:focus {
+        outline: 2px solid rgba(39, 103, 73, 0.18);
+        border-color: var(--green);
+      }
+
+      .result-list {
+        display: grid;
+        gap: 10px;
+      }
+
+      .result {
+        display: flex;
+        justify-content: space-between;
+        gap: 14px;
+        padding: 12px;
+        border-radius: 7px;
+        background: #f7f8f3;
+        border: 1px solid #e1e4dc;
+      }
+
+      .result span {
+        color: var(--muted);
+      }
+
+      .result strong {
+        text-align: right;
+        white-space: nowrap;
+      }
+
+      table {
+        width: 100%;
+        border-collapse: collapse;
+        min-width: 680px;
+      }
+
+      .table-wrap {
+        overflow-x: auto;
+        border: 1px solid var(--line);
+        border-radius: 8px;
+        background: #fff;
+      }
+
+      th,
+      td {
+        padding: 13px 14px;
+        text-align: left;
+        border-bottom: 1px solid var(--line);
+        vertical-align: top;
+      }
+
+      th {
+        color: #425049;
+        background: #eef2ea;
+        font-size: 13px;
+      }
+
+      td {
+        color: #344139;
+        line-height: 1.45;
+      }
+
+      tr:last-child td {
+        border-bottom: 0;
+      }
+
+      .timeline {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 14px;
+      }
+
+      .phase {
+        position: relative;
+        min-height: 240px;
+        padding: 18px;
+        border-left: 5px solid var(--green);
+      }
+
+      .phase:nth-child(2) {
+        border-left-color: var(--gold);
+      }
+
+      .phase:nth-child(3) {
+        border-left-color: var(--blue);
+      }
+
+      .phase .date {
+        color: var(--muted);
+        font-size: 13px;
+        font-weight: 800;
+      }
+
+      ul {
+        margin: 12px 0 0;
+        padding-left: 19px;
+        color: #405047;
+        line-height: 1.55;
+      }
+
+      li + li {
+        margin-top: 7px;
+      }
+
+      .decision {
+        border-left: 5px solid var(--red);
+        background: #fff;
+      }
+
+      .footer {
+        padding: 26px 0 42px;
+        color: var(--muted);
+        font-size: 13px;
+      }
+
+      @media (max-width: 900px) {
+        .topbar-inner,
+        .section-head {
+          align-items: stretch;
+          flex-direction: column;
+        }
+
+        .hero-grid,
+        .money-board,
+        .grid-2,
+        .grid-3,
+        .timeline,
+        .stats {
+          grid-template-columns: 1fr;
+        }
+
+        .hero-main {
+          padding: 22px;
+        }
+      }
+
+      @media print {
+        .topbar,
+        .hero-actions {
+          display: none;
+        }
+
+        body {
+          background: #fff;
+        }
+
+        .shell {
+          width: 100%;
+        }
+
+        .card,
+        .panel,
+        .stat,
+        .hero-main,
+        .visual-map {
+          box-shadow: none;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <header class="topbar">
+      <div class="shell topbar-inner">
+        <div class="brand">
+          <strong>Content Bắc Giang 2026</strong>
+          <span>Quản lý tổng hợp dự án bán hàng và xây kênh</span>
+        </div>
+        <nav class="nav" aria-label="Điều hướng">
+          <a href="#tong-quan">Tổng quan</a>
+          <a href="#nhan-su">Nhân sự</a>
+          <a href="#dong-tien">Dòng tiền</a>
+          <a href="#ke-hoach">90 ngày</a>
+          <a href="#bang">Bảng quản lý</a>
+        </nav>
+      </div>
+    </header>
+
+    <main>
+      <section class="hero" id="tong-quan">
+        <div class="shell hero-grid">
+          <div class="hero-main">
+            <div>
+              <span class="eyebrow">DỰ ÁN CONTENT BẮC GIANG 2026</span>
+              <h1>Quản lý tổng hợp kênh mẹ Hiến và kênh ông Hòa</h1>
+              <p class="lead">
+                Mô hình tách rõ Media Company, tài sản thương hiệu mẹ Hiến, vai trò COO địa phương của Hiếu và cơ chế ăn chia
+                theo lợi nhuận thật thay vì doanh thu tổng.
+              </p>
+            </div>
+            <div class="hero-actions">
+              <a class="btn" href="#dong-tien">Xem mô hình ăn chia</a>
+              <button class="btn secondary" type="button" onclick="window.print()">In kế hoạch</button>
+            </div>
+          </div>
+
+          <aside class="visual-map" aria-label="Bản đồ vận hành">
+            <div class="map-title">
+              <strong>Luồng vận hành</strong>
+              <span>23/06/2026</span>
+            </div>
+            <div class="map-flow">
+              <div class="map-node">
+                <strong>Mẹ Hiến</strong>
+                <span>Sản xuất chè lam, bánh kẹo, nông sản, nội dung đời sống và đơn hàng thật.</span>
+              </div>
+              <div class="map-node">
+                <strong>Ông Hòa</strong>
+                <span>Nhân vật nông thôn: mộc, bếp củi, món xưa, đồng ruộng, mây tre.</span>
+              </div>
+              <div class="map-node">
+                <strong>Hiếu + đội quay</strong>
+                <span>Lịch quay, bối cảnh, vận đơn, file gốc, báo cáo chi phí và KPI.</span>
+              </div>
+            </div>
+            <div class="map-title">
+              <span>Lượng giữ chiến lược, vốn, tài khoản, data khách</span>
+            </div>
+          </aside>
+        </div>
+      </section>
+
+      <div class="shell stats">
+        <div class="stat">
+          <span>Giai đoạn thử nghiệm</span>
+          <strong>90 ngày</strong>
+        </div>
+        <div class="stat">
+          <span>Quỹ quay tháng 7-8</span>
+          <strong>100-150 short</strong>
+        </div>
+        <div class="stat">
+          <span>Media Company</span>
+          <strong>70/30 → 60/40</strong>
+        </div>
+        <div class="stat">
+          <span>Ông Hòa đề xuất</span>
+          <strong>2.5 triệu + 5%</strong>
+        </div>
+      </div>
+
+      <section id="nhan-su">
+        <div class="shell">
+          <div class="section-head">
+            <h2>Vai trò nhân sự</h2>
+            <p>Tách người chịu vốn, người vận hành, nhân vật xuất hiện và đội quay để sau này có doanh thu không bị lẫn quyền lợi.</p>
+          </div>
+
+          <div class="grid-3">
+            <article class="card role">
+              <div class="avatar">L</div>
+              <div>
+                <h3>Lượng</h3>
+                <p>Nhà đầu tư và chủ dự án chính: chi sản xuất, máy móc, công nhân, chiến lược kênh, tài khoản và data khách hàng.</p>
+                <div class="tag-row">
+                  <span class="tag">Giữ quyền sở hữu</span>
+                  <span class="tag">2 tuần về quê/lần</span>
+                </div>
+              </div>
+            </article>
+
+            <article class="card role">
+              <div class="avatar">H</div>
+              <div>
+                <h3>Hiếu</h3>
+                <p>COO địa phương tại Bắc Giang: chịu KPI quay, vận đơn, nhân sự địa phương, lịch ông Hòa, lịch mẹ Hiến và báo cáo tuần.</p>
+                <div class="tag-row">
+                  <span class="tag">30% vesting năm đầu</span>
+                  <span class="tag">40% sau 12 tháng</span>
+                </div>
+              </div>
+            </article>
+
+            <article class="card role">
+              <div class="avatar">M</div>
+              <div>
+                <h3>Mẹ Hiến</h3>
+                <p>Nhân vật thương hiệu và chủ sản xuất: chất lượng sản phẩm, câu chuyện gia đình, clip sản xuất, đóng đơn và khách quen.</p>
+                <div class="tag-row">
+                  <span class="tag">Tài sản gia đình</span>
+                  <span class="tag">Chủ thương hiệu</span>
+                </div>
+              </div>
+            </article>
+
+            <article class="card role">
+              <div class="avatar">Ô</div>
+              <div>
+                <h3>Ông Hòa</h3>
+                <p>Nhân vật chính kênh nông thôn: mộc, món xưa, bếp củi, đồng ruộng, bắt cá cua, đan mây tre và chuyện đời xưa.</p>
+                <div class="tag-row">
+                  <span class="tag">2.5 triệu/tháng</span>
+                  <span class="tag">5% doanh thu kênh</span>
+                </div>
+              </div>
+            </article>
+
+            <article class="card role">
+              <div class="avatar">C</div>
+              <div>
+                <h3>2 camera man</h3>
+                <p>Quay short, ảnh sản phẩm, hậu trường, bàn giao file gốc. Trả theo buổi và thưởng KPI, không lấy view làm lương chính.</p>
+                <div class="tag-row">
+                  <span class="tag">250k/buổi/người</span>
+                  <span class="tag">3 triệu/tháng nếu 12 buổi</span>
+                </div>
+              </div>
+            </article>
+
+            <article class="card decision">
+              <h3>Quyết định nền</h3>
+              <p>Hiếu có thể nhận cổ phần Media Company nếu gánh vai trò thật, nhưng phải vesting theo KPI để tránh nghỉ sớm vẫn giữ 40%.</p>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <section id="dong-tien">
+        <div class="shell">
+          <div class="section-head">
+            <h2>Dòng tiền và ăn chia</h2>
+            <p>Bán hàng mẹ Hiến chia trên lợi nhuận ròng. Media Company chia trên lợi nhuận media sau chi phí, có vesting để bảo vệ dự án.</p>
+          </div>
+
+          <div class="money-board">
+            <div class="panel">
+              <h3>Bán hàng online mẹ Hiến</h3>
+              <div class="calc-grid">
+                <label>
+                  Doanh thu
+                  <input id="salesRevenue" class="money-input" type="text" inputmode="numeric" value="100.000.000 VND" />
+                </label>
+                <label>
+                  Doanh thu Affiliate
+                  <input id="salesAffiliateRevenue" class="money-input" type="text" inputmode="numeric" value="20.000.000 VND" />
+                </label>
+                <label>
+                  Nguyên liệu
+                  <input id="materials" class="money-input" type="text" inputmode="numeric" value="40.000.000 VND" />
+                </label>
+                <label>
+                  Vận chuyển
+                  <input id="shipping" class="money-input" type="text" inputmode="numeric" value="15.000.000 VND" />
+                </label>
+                <label>
+                  Livestream/content
+                  <input id="liveCost" class="money-input" type="text" inputmode="numeric" value="5.000.000 VND" />
+                </label>
+                <label>
+                  Nhân công
+                  <input id="labor" class="money-input" type="text" inputmode="numeric" value="10.000.000 VND" />
+                </label>
+              </div>
+            </div>
+
+            <div class="panel">
+              <h3>Kết quả bán hàng</h3>
+              <div class="result-list">
+                <div class="result">
+                  <span>Lợi nhuận ròng online</span>
+                  <strong id="salesNetProfit">0</strong>
+                </div>
+                <div class="result">
+                  <span>Hiếu nhận 25% sau 6 tháng</span>
+                  <strong id="hieuSalesShare">0</strong>
+                </div>
+                <div class="result">
+                  <span>Gia đình mẹ Hiến giữ lại</span>
+                  <strong id="familySalesShare">0</strong>
+                </div>
+                <div class="result">
+                  <span>Affiliate 0-6 tháng giả định</span>
+                  <strong id="affiliateShare">0</strong>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="money-board" style="margin-top:14px">
+            <div class="panel">
+              <h3>Media Company sau 12 tháng</h3>
+              <div class="calc-grid">
+                <label>
+                  Doanh thu Facebook
+                  <input id="facebookRevenue" class="money-input" type="text" inputmode="numeric" value="20.000.000 VND" />
+                </label>
+                <label>
+                  Doanh thu YouTube
+                  <input id="youtubeRevenue" class="money-input" type="text" inputmode="numeric" value="15.000.000 VND" />
+                </label>
+                <label>
+                  Thu nhập nền tảng khác
+                  <input id="otherPlatformRevenue" class="money-input" type="text" inputmode="numeric" value="0 VND" />
+                </label>
+                <label>
+                  Doanh thu Affiliate
+                  <input id="mediaAffiliateRevenue" class="money-input" type="text" inputmode="numeric" value="0 VND" />
+                </label>
+                <label>
+                  Ông Hòa cố định
+                  <input id="ongHoaCost" class="money-input" type="text" inputmode="numeric" value="2.500.000 VND" />
+                </label>
+                <label>
+                  Cameraman
+                  <input id="cameraCost" class="money-input" type="text" inputmode="numeric" value="6.000.000 VND" />
+                </label>
+                <label>
+                  Đi lại + điện thoại
+                  <input id="localOpsCost" class="money-input" type="text" inputmode="numeric" value="2.000.000 VND" />
+                </label>
+              </div>
+            </div>
+
+            <div class="panel">
+              <h3>Kết quả Media Company</h3>
+              <div class="result-list">
+                <div class="result">
+                  <span>Doanh thu media</span>
+                  <strong id="mediaRevenue">0</strong>
+                </div>
+                <div class="result">
+                  <span>Lợi nhuận media</span>
+                  <strong id="mediaProfit">0</strong>
+                </div>
+                <div class="result">
+                  <span>Lượng 60%</span>
+                  <strong id="luongMediaShare">0</strong>
+                </div>
+                <div class="result">
+                  <span>Hiếu 40%</span>
+                  <strong id="hieuMediaShare">0</strong>
+                </div>
+                <div class="result">
+                  <span>Ông Hòa thêm 5% doanh thu kênh</span>
+                  <strong id="ongHoaRevenueShare">0</strong>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="table-wrap" style="margin-top:14px">
+            <table>
+              <thead>
+                <tr>
+                  <th>Mảng</th>
+                  <th>Cơ cấu</th>
+                  <th>Cách trả/chia</th>
+                  <th>Ghi chú</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>Media Company</td>
+                  <td>Năm đầu Lượng 70%, Hiếu 30%; sau 12 tháng đạt KPI thành 60/40</td>
+                  <td>Chia lợi nhuận media sau chi phí</td>
+                  <td>Áp dụng vesting để tránh nhận cổ phần rồi nghỉ sớm.</td>
+                </tr>
+                <tr>
+                  <td>Mẹ Hiến bán hàng</td>
+                  <td>Gia đình mẹ Hiến/Lượng giữ thương hiệu, công thức, sản xuất</td>
+                  <td>0-6 tháng: Hiếu 10% affiliate. Sau 6 tháng: 25% lợi nhuận ròng online</td>
+                  <td>Không chia 25% doanh thu tổng.</td>
+                </tr>
+                <tr>
+                  <td>Ông Hòa</td>
+                  <td>Nhân vật nội dung quan trọng, không coi là diễn viên thuê đơn thuần</td>
+                  <td>2.5 triệu/tháng hoặc 300k/buổi + 5% doanh thu kênh</td>
+                  <td>Trả cố định trước, doanh thu là thưởng thêm.</td>
+                </tr>
+                <tr>
+                  <td>Đội quay</td>
+                  <td>File gốc thuộc dự án sau khi thanh toán</td>
+                  <td>250k/người/buổi, 12 buổi = 3 triệu/người/tháng, thưởng KPI/viral</td>
+                  <td>Không trả theo view là lương chính vì không kiểm soát thuật toán.</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <section id="ke-hoach">
+        <div class="shell">
+          <div class="section-head">
+            <h2>Kế hoạch 90 ngày</h2>
+            <p>Trọng tâm là quay tồn kho nội dung lớn trong tháng 7-8/2026, sau đó vận hành từ xa khi đội quay lên Hà Nội học.</p>
+          </div>
+
+          <div class="timeline">
+            <article class="card phase">
+              <span class="date">23/06 - 30/06/2026</span>
+              <h3>Chốt khung</h3>
+              <ul>
+                <li>Chốt tên kênh và vai trò từng người.</li>
+                <li>Lập sheet chi phí, đơn hàng, lịch quay, kho video.</li>
+                <li>Chốt tiền công ông Hòa, camera man, Hiếu.</li>
+                <li>Chuẩn bị 60 ý tưởng video cho 2 kênh.</li>
+              </ul>
+            </article>
+
+            <article class="card phase">
+              <span class="date">01/07 - 31/08/2026</span>
+              <h3>Quay tồn kho</h3>
+              <ul>
+                <li>60-90 short cho mẹ Hiến.</li>
+                <li>40-60 short cho ông Hòa.</li>
+                <li>6-10 video YouTube dài.</li>
+                <li>300-500 ảnh sản phẩm và hậu trường.</li>
+              </ul>
+            </article>
+
+            <article class="card phase">
+              <span class="date">01/09 - 31/12/2026</span>
+              <h3>Vận hành từ xa</h3>
+              <ul>
+                <li>Hiếu quay bổ sung bằng điện thoại/camera sẵn có.</li>
+                <li>Đội Hà Nội edit và ra format.</li>
+                <li>Lượng về quê 2 tuần/lần kiểm tra sản xuất.</li>
+                <li>Review doanh thu, chi phí, KPI mỗi 2 tuần.</li>
+              </ul>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <section id="bang">
+        <div class="shell">
+          <div class="section-head">
+            <h2>Bảng quản lý cần có</h2>
+            <p>Các bảng này có thể chuyển sang Google Sheet/Notion/Trello sau, nhưng cấu trúc cột nên giữ cố định ngay từ đầu.</p>
+          </div>
+
+          <div class="grid-2">
+            <article class="card">
+              <h3>Lịch quay</h3>
+              <p>Ngày quay, kênh, nhân vật, ý tưởng, địa điểm, người phụ trách, đạo cụ, trạng thái, link file gốc, link video edit, ngày đăng.</p>
+            </article>
+            <article class="card">
+              <h3>Kho ý tưởng</h3>
+              <p>Mã ý tưởng, kênh, hook 3 giây đầu, nội dung chính, sản phẩm liên quan, độ khó quay, ưu tiên, trạng thái, kết quả.</p>
+            </article>
+            <article class="card">
+              <h3>Chi phí</h3>
+              <p>Ngày, hạng mục, người nhận tiền, số tiền, lý do, kênh liên quan, người duyệt, ảnh hóa đơn/chứng từ.</p>
+            </article>
+            <article class="card">
+              <h3>Đơn hàng</h3>
+              <p>Ngày, kênh đến đơn, sản phẩm, doanh thu, giá vốn, phí ship/phí sàn, lãi gộp, người xử lý, trạng thái, ghi chú lỗi.</p>
+            </article>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="footer">
+      <div class="shell">Bản xem nhanh từ tài liệu DU_AN_CONTENT_BAC_GIANG_2026_QUAN_LY_TONG_HOP.md</div>
+    </footer>
+
+    <script>
+      const money = new Intl.NumberFormat("vi-VN", {
+        maximumFractionDigits: 0,
+      });
+
+      const ids = [
+        "salesRevenue",
+        "salesAffiliateRevenue",
+        "materials",
+        "shipping",
+        "liveCost",
+        "labor",
+        "facebookRevenue",
+        "youtubeRevenue",
+        "otherPlatformRevenue",
+        "mediaAffiliateRevenue",
+        "ongHoaCost",
+        "cameraCost",
+        "localOpsCost",
+      ];
+      const fields = Object.fromEntries(ids.map((id) => [id, document.getElementById(id)]));
+
+      function valueOf(input) {
+        return Number(String(input.value || "").replace(/[^\d]/g, "")) || 0;
+      }
+
+      function formatVnd(value) {
+        return `${money.format(Math.round(value))} VND`;
+      }
+
+      function renderMoney(id, value) {
+        document.getElementById(id).textContent = formatVnd(value);
+      }
+
+      function formatInput(input) {
+        input.value = formatVnd(valueOf(input));
+      }
+
+      function calculate() {
+        const salesRevenue = valueOf(fields.salesRevenue);
+        const salesAffiliateRevenue = valueOf(fields.salesAffiliateRevenue);
+        const materials = valueOf(fields.materials);
+        const shipping = valueOf(fields.shipping);
+        const liveCost = valueOf(fields.liveCost);
+        const labor = valueOf(fields.labor);
+        const salesNetProfit = salesRevenue - materials - shipping - liveCost - labor;
+        const hieuSalesShare = salesNetProfit * 0.25;
+        const familySalesShare = salesNetProfit - hieuSalesShare;
+        const affiliateShare = salesAffiliateRevenue * 0.1;
+
+        const facebookRevenue = valueOf(fields.facebookRevenue);
+        const youtubeRevenue = valueOf(fields.youtubeRevenue);
+        const otherPlatformRevenue = valueOf(fields.otherPlatformRevenue);
+        const mediaAffiliateRevenue = valueOf(fields.mediaAffiliateRevenue);
+        const ongHoaCost = valueOf(fields.ongHoaCost);
+        const cameraCost = valueOf(fields.cameraCost);
+        const localOpsCost = valueOf(fields.localOpsCost);
+        const mediaRevenue = facebookRevenue + youtubeRevenue + otherPlatformRevenue + mediaAffiliateRevenue;
+        const mediaProfit = mediaRevenue - ongHoaCost - cameraCost - localOpsCost;
+        const luongMediaShare = mediaProfit * 0.6;
+        const hieuMediaShare = mediaProfit * 0.4;
+        const ongHoaRevenueShare = mediaRevenue * 0.05;
+
+        renderMoney("salesNetProfit", salesNetProfit);
+        renderMoney("hieuSalesShare", hieuSalesShare);
+        renderMoney("familySalesShare", familySalesShare);
+        renderMoney("affiliateShare", affiliateShare);
+        renderMoney("mediaRevenue", mediaRevenue);
+        renderMoney("mediaProfit", mediaProfit);
+        renderMoney("luongMediaShare", luongMediaShare);
+        renderMoney("hieuMediaShare", hieuMediaShare);
+        renderMoney("ongHoaRevenueShare", ongHoaRevenueShare);
+      }
+
+      ids.forEach((id) => {
+        fields[id].addEventListener("input", calculate);
+        fields[id].addEventListener("blur", () => {
+          formatInput(fields[id]);
+          calculate();
+        });
+      });
+      ids.forEach((id) => formatInput(fields[id]));
+      calculate();
+    </script>
+  </body>
+</html>
